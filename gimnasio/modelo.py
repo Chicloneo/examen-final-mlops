@@ -82,7 +82,7 @@ def predecir(entrada: SocioEntrada, payload: dict) -> PrediccionSalida:
     df = codificar(df)
 
     modelo = cargar_modelo()
-    probabilidad = modelo.predict_proba(df)[0][1]
+    probabilidad = round(modelo.predict_proba(df)[0][1], 4)
     riesgo = clasificar_riesgo(probabilidad)
     return PrediccionSalida(
         probabilidad_baja=probabilidad,
