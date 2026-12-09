@@ -53,14 +53,29 @@ def normalizar_texto(valor) -> str:
     return valor.strip().lower()
 
 
-def quitar_filas_nulas_baja(df):
+def quitar_filas_nulas_baja(df: pd.DataFrame) -> pd.DataFrame:
     return df.dropna(subset=[OBJETIVO], axis=0)
+
+
+def rellenar_nulos(df: pd.DataFrame) -> pd.DataFrame:
+    for columna in COLUMNAS_CON_NULOS:
+        mediana = df[columna].median()
+        df[columna] = df[columna].fillna(mediana)
+    return df
+
+
+def normalizar_columnas(df: pd.DataFrame) -> pd.DataFrame:
+    for columna in ["plan", "entrenador_personal"]:
+        df[columna] = df[columna].apply(normalizar_texto)
+    return df
 
 
 def limpiar(datos: pd.DataFrame) -> pd.DataFrame:
     # TODO B2
     df = datos  # creamos la copia
     df = quitar_filas_nulas_baja(df)
+    df = rellenar_nulos(df)
+    df = normalizar_columnas(df)
     return df
 
 
