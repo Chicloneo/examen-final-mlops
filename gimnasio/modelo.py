@@ -4,6 +4,7 @@ El modelo se guarda como un unico joblib con un diccionario:
     {"modelo": Pipeline, "variables": [...], "version": "1.0.0"}
 """
 
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
@@ -58,19 +59,36 @@ def main():
     print("Modelo guardado en", guardar(modelo))
 
 
+@lru_cache(maxsize=1)
 def cargar_modelo(ruta=RUTA_MODELO) -> dict:
     # TODO C2
-    pass
+    modelo = joblib.load(ruta)
+    return modelo
 
 
 def clasificar_riesgo(probabilidad: float) -> str:
     # TODO C2
-    pass
+    if probabilidad < UMBRAL_MEDIO:
+        return "bajo"
+    elif probabilidad < UMBRAL_ALTO:
+        return "medio"
+    else:
+        return "alto"
 
 
 def predecir(entrada: SocioEntrada, payload: dict) -> PrediccionSalida:
     # TODO C2
-    pass
+    df = pd.DataFrame([[valor for clave, valor in entrada.items()]])
+    df = codificar(df)
+
+    modelo = cargar_modelo()
+    probabilidad = modelo.predict_proba(df)[0][1]
+    riesgo = clasificar_riesgo(probabilidad)
+    return PrediccionSalida(
+        probabilidad_baja=probabilidad,
+        riesgo=riesgo,
+        version_modelo=payload.get("version"),
+    )
 
 
 if __name__ == "__main__":

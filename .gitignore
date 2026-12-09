@@ -13,3 +13,6 @@ __pycache__/
 models/
 .venv/
 .env
+
+.ruff_cache/
+app/__pycache__/
