@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends
 
 from app.security import verificar_api_key
-from gimnasio.modelo import cargar_modelo, predecir
+from gimnasio.modelo import cargar_modelo, predecir, guardar
 from gimnasio.schemas import PrediccionSalida, SocioEntrada
 
 router = APIRouter(tags=["prediccion"], dependencies=[Depends(verificar_api_key)])
@@ -16,4 +16,6 @@ router = APIRouter(tags=["prediccion"], dependencies=[Depends(verificar_api_key)
 )
 def predict(entrada: SocioEntrada) -> PrediccionSalida:
     # TODO C4
-    pass
+    modelo = cargar_modelo()
+    payload = guardar(modelo)
+    return predecir(entrada, payload)
