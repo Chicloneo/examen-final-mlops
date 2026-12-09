@@ -83,4 +83,6 @@ def codificar(datos: pd.DataFrame) -> pd.DataFrame:
     codificado = datos.copy()
     codificado["plan"] = codificado["plan"].replace(PLANES).astype(int)
     # TODO B3
-    pass
+    # creo que lo anterior es más sencillo así: df["plan"].map(PLANES)
+    codificado["entrenador_personal"] = codificado["entrenador_personal"].map(SI_NO)
+    return codificado[VARIABLES]
