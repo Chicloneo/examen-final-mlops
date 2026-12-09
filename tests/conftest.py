@@ -1,4 +1,5 @@
 """Fixtures comunes (NO MODIFICAR)."""
+
 from dataclasses import dataclass
 
 import pytest
@@ -52,4 +53,8 @@ class ModeloFalso:
 
 
 def payload_falso(probabilidad: float = 0.8) -> dict:
-    return {"modelo": ModeloFalso(probabilidad), "variables": VARIABLES, "version": "test"}
+    return {
+        "modelo": ModeloFalso(probabilidad),
+        "variables": VARIABLES,
+        "version": "test",
+    }

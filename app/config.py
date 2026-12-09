@@ -1,4 +1,5 @@
 """Configuracion de la API (HECHO): API_KEY desde el entorno o desde .env."""
+
 import os
 
 from dotenv import load_dotenv

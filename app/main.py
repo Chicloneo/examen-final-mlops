@@ -3,6 +3,7 @@
 En local:       uv run uvicorn app.main:app --reload
 En contenedor:  uvicorn app.main:app --host 0.0.0.0 --port 8000
 """
+
 from fastapi import FastAPI
 
 from app.routers import health, predict

@@ -1,4 +1,5 @@
 """Bloque C - Contratos Pydantic (NO MODIFICAR)."""
+
 import pytest
 from pydantic import ValidationError
 
@@ -34,7 +35,9 @@ def test_c1_campo_inventado(caso_ok):
         SocioEntrada(**caso_ok)
 
 
-@pytest.mark.parametrize("cambio", [{"plan": "oro"}, {"plan": "PREMIUM"}, {"entrenador_personal": "a veces"}])
+@pytest.mark.parametrize(
+    "cambio", [{"plan": "oro"}, {"plan": "PREMIUM"}, {"entrenador_personal": "a veces"}]
+)
 def test_c1_texto_no_valido(caso_ok, cambio):
     caso_ok.update(cambio)
     with pytest.raises(ValidationError):
@@ -48,7 +51,9 @@ def test_c1_basico_con_entrenador(caso_ok):
 
 
 def test_c1_salida_valida():
-    salida = PrediccionSalida(probabilidad_baja=0.5, riesgo="medio", version_modelo="1.0.0")
+    salida = PrediccionSalida(
+        probabilidad_baja=0.5, riesgo="medio", version_modelo="1.0.0"
+    )
     assert salida.riesgo == "medio"
 
 

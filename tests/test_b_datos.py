@@ -1,4 +1,5 @@
 """Bloque B - Lectura, limpieza y codificacion de datos (NO MODIFICAR)."""
+
 import math
 
 import pandas as pd
@@ -47,7 +48,9 @@ def test_b1_columna_que_falta(tmp_path):
 # --- B2: normalizar_texto y limpiar -------------------------------------------------------
 
 
-@pytest.mark.parametrize("texto, esperado", [(" PREMIUM ", "premium"), ("Si", "si"), ("basico", "basico")])
+@pytest.mark.parametrize(
+    "texto, esperado", [(" PREMIUM ", "premium"), ("Si", "si"), ("basico", "basico")]
+)
 def test_b2_normalizar_texto(texto, esperado):
     assert datos.normalizar_texto(texto) == esperado
 
@@ -100,7 +103,18 @@ def test_b3_codificar_convierte_textos_en_numeros():
 
 
 def test_b3_codificar_sirve_para_una_fila_de_la_api():
-    fila = pd.DataFrame([{"edad": 30, "meses_antiguedad": 5, "visitas_mes": 3, "plan": "premium",
-                          "cuota_mensual": 70.0, "entrenador_personal": "si", "quejas_ultimo_anio": 1}])
+    fila = pd.DataFrame(
+        [
+            {
+                "edad": 30,
+                "meses_antiguedad": 5,
+                "visitas_mes": 3,
+                "plan": "premium",
+                "cuota_mensual": 70.0,
+                "entrenador_personal": "si",
+                "quejas_ultimo_anio": 1,
+            }
+        ]
+    )
     codificado = datos.codificar(fila)
     assert codificado.iloc[0].tolist() == [30, 5, 3, 2, 70.0, 1, 1]

@@ -4,6 +4,7 @@ Las mismas funciones se usan al ENTRENAR (sobre el CSV) y al PREDECIR (sobre
 una fila que llega a la API): asi el modelo siempre recibe los datos
 preparados de la misma forma.
 """
+
 import pandas as pd
 
 OBJETIVO = "baja"

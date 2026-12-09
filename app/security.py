@@ -1,4 +1,5 @@
 """Autenticacion con la cabecera X-API-Key."""
+
 import secrets
 from typing import Annotated
 

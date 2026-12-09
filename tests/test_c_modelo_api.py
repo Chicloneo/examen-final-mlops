@@ -3,6 +3,7 @@
 Ningun test comprueba el texto exacto de un mensaje de error: solo tipos de
 excepcion, codigos HTTP y la estructura de las respuestas.
 """
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -28,7 +29,14 @@ def test_c2_cargar_modelo_devuelve_el_payload(modelo_en_disco):
 
 @pytest.mark.parametrize(
     "probabilidad, riesgo",
-    [(0.0, "bajo"), (0.29, "bajo"), (0.3, "medio"), (0.59, "medio"), (0.6, "alto"), (1.0, "alto")],
+    [
+        (0.0, "bajo"),
+        (0.29, "bajo"),
+        (0.3, "medio"),
+        (0.59, "medio"),
+        (0.6, "alto"),
+        (1.0, "alto"),
+    ],
 )
 def test_c2_clasificar_riesgo(probabilidad, riesgo):
     assert mod.clasificar_riesgo(probabilidad) == riesgo
@@ -72,7 +80,12 @@ def test_c3_sin_clave_401(caso_ok):
 
 
 def test_c3_clave_incorrecta_401(caso_ok):
-    assert anonimo.post("/predict", json=caso_ok, headers={"X-API-Key": "mala"}).status_code == 401
+    assert (
+        anonimo.post(
+            "/predict", json=caso_ok, headers={"X-API-Key": "mala"}
+        ).status_code
+        == 401
+    )
 
 
 def test_c3_sin_api_key_configurada_401(monkeypatch, caso_ok):

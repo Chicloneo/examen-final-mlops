@@ -1,0 +1,6 @@
+id_socio,edad,meses_antiguedad,visitas_mes,cuota_mensual,entrenador_personal,quejas_ultimo_anio,baja
+S1,30,10,10.0,20.0,no,0,0.0
+S2,40,20,,40.0, SI,1,1.0
+S3,50,30,4.0,,No,2,0.0
+S4,60,40,6.0,30.0,no,3,1.0
+S5,25,5,8.0,50.0,no,4,

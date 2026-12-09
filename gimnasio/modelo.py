@@ -3,6 +3,7 @@
 El modelo se guarda como un unico joblib con un diccionario:
     {"modelo": Pipeline, "variables": [...], "version": "1.0.0"}
 """
+
 from pathlib import Path
 
 import joblib
@@ -29,9 +30,14 @@ def entrenar(ruta=RUTA_DATOS):
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=SEMILLA, stratify=y
     )
-    modelo = Pipeline([("escalado", StandardScaler()), ("clasificador", LogisticRegression())])
+    modelo = Pipeline(
+        [("escalado", StandardScaler()), ("clasificador", LogisticRegression())]
+    )
     modelo.fit(X_train, y_train)
-    metricas = {"filas": len(limpio), "f1": round(f1_score(y_test, modelo.predict(X_test)), 4)}
+    metricas = {
+        "filas": len(limpio),
+        "f1": round(f1_score(y_test, modelo.predict(X_test)), 4),
+    }
     return modelo, metricas
 
 
@@ -39,7 +45,9 @@ def guardar(modelo, ruta=RUTA_MODELO) -> Path:
     """Guarda el payload en `ruta` creando la carpeta si hace falta (HECHO)."""
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump({"modelo": modelo, "variables": VARIABLES, "version": VERSION_MODELO}, ruta)
+    joblib.dump(
+        {"modelo": modelo, "variables": VARIABLES, "version": VERSION_MODELO}, ruta
+    )
     return ruta
 
 

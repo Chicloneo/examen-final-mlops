@@ -1,4 +1,5 @@
 """POST /predict: riesgo de baja de un socio (requiere API key)."""
+
 from fastapi import APIRouter, Depends
 
 from app.security import verificar_api_key

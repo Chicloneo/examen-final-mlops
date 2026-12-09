@@ -1,4 +1,5 @@
 """GET /health (HECHO, publico)."""
+
 from fastapi import APIRouter
 
 router = APIRouter(tags=["salud"])

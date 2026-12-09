@@ -1,4 +1,5 @@
 """Bloque A - Proyecto y entorno (NO MODIFICAR)."""
+
 import tomllib
 
 from conftest import CLAVE_TEST
@@ -6,7 +7,15 @@ from gimnasio.config import RAIZ
 
 RAIZ_EXAMEN = RAIZ.parent  # carpeta que contiene backend/, frontend/ y compose.yaml
 
-DEPENDENCIAS = ["fastapi", "uvicorn", "pandas", "scikit-learn", "joblib", "pydantic", "python-dotenv"]
+DEPENDENCIAS = [
+    "fastapi",
+    "uvicorn",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "pydantic",
+    "python-dotenv",
+]
 DESARROLLO = ["pytest", "httpx"]
 
 
@@ -16,8 +25,15 @@ def pyproject():
 
 
 def test_a1_proyecto_creado_con_uv():
-    assert (RAIZ / "uv.lock").exists(), "Falta uv.lock: anade las dependencias con uv add"
-    assert (RAIZ / ".python-version").read_text(encoding="utf-8").strip().startswith("3.12")
+    assert (RAIZ / "uv.lock").exists(), (
+        "Falta uv.lock: anade las dependencias con uv add"
+    )
+    assert (
+        (RAIZ / ".python-version")
+        .read_text(encoding="utf-8")
+        .strip()
+        .startswith("3.12")
+    )
     assert pyproject()["project"]["name"] == "gimnasio"
 
 
@@ -37,7 +53,12 @@ def test_a1_dependencias_de_desarrollo():
 
 
 def test_a2_gitignore():
-    lineas = [linea.strip() for linea in (RAIZ_EXAMEN / ".gitignore").read_text(encoding="utf-8").splitlines()]
+    lineas = [
+        linea.strip()
+        for linea in (RAIZ_EXAMEN / ".gitignore")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
     for patron in [".venv", "models/", ".env"]:
         assert patron in lineas, f"Falta {patron} en .gitignore"
 
