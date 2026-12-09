@@ -12,6 +12,8 @@ COPY pyproject.toml uv.lock .python-version ./
 COPY . .
 RUN uv sync --frozen --no-dev
 
+RUN uv run python -m gimnasio.modelo
+
 EXPOSE 8501
 CMD ["uv", "run", "--no-dev", "uvicorn", "app.main:app", \
      "--host", "0.0.0.0", "--port", "8000"]

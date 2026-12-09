@@ -63,7 +63,7 @@ def main():
 def cargar_modelo(ruta=RUTA_MODELO) -> dict:
     # TODO C2
     modelo = joblib.load(ruta)
-    return modelo
+    return {"modelo": modelo, "variables": VARIABLES, "version": "1.0.0"}
 
 
 def clasificar_riesgo(probabilidad: float) -> str:
