@@ -6,6 +6,7 @@ preparados de la misma forma.
 """
 
 import pandas as pd
+from pathlib import Path
 
 OBJETIVO = "baja"
 COLUMNAS_OBLIGATORIAS = [
@@ -35,17 +36,32 @@ VARIABLES = [
 
 def cargar_datos(ruta) -> pd.DataFrame:
     # TODO B1
-    pass
+    ruta = Path(ruta)
+    df = pd.read_csv(ruta)
+
+    for columna in COLUMNAS_OBLIGATORIAS:
+        if columna not in df.columns:
+            raise ValueError(
+                f"El dataframe no tiene la columna {columna}, y es obligatoria."
+            )
+
+    return df
 
 
 def normalizar_texto(valor) -> str:
     # TODO B2
-    pass
+    return valor.strip().lower()
+
+
+def quitar_filas_nulas_baja(df):
+    return df.dropna(subset=[OBJETIVO], axis=0)
 
 
 def limpiar(datos: pd.DataFrame) -> pd.DataFrame:
     # TODO B2
-    pass
+    df = datos  # creamos la copia
+    df = quitar_filas_nulas_baja(df)
+    return df
 
 
 def codificar(datos: pd.DataFrame) -> pd.DataFrame:
